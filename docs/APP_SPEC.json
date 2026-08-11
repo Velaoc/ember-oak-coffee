@@ -1,0 +1,91 @@
+{
+  "name": "Ember & Oak Coffee Roasters",
+  "purpose": "Online store for a small coffee roaster: browse roasted coffees with photos and prices, build a cart, check out as guest or signed-in customer, and let customers see their past orders.",
+  "actors": [
+    "Guest shopper",
+    "Registered customer",
+    "Shop admin"
+  ],
+  "entities": [
+    {
+      "name": "Product",
+      "relationships": [
+        "coffee SKU: name, roast level, origin, tasting notes, price, photo, active flag",
+        "has many cart items and order items"
+      ]
+    },
+    {
+      "name": "CartItem",
+      "relationships": [
+        "belongs to cart (session or user)",
+        "belongs to product",
+        "quantity, unit price at add time"
+      ]
+    },
+    {
+      "name": "Order",
+      "relationships": [
+        "belongs to customer (nullable for guest)",
+        "has many order items",
+        "status, totals computed server-side",
+        "guest receipt via signed expiring link"
+      ]
+    },
+    {
+      "name": "OrderItem",
+      "relationships": [
+        "belongs to order",
+        "belongs to product",
+        "snapshot of name/price/quantity at purchase"
+      ]
+    },
+    {
+      "name": "Customer",
+      "relationships": [
+        "user account with OAuth linking (Google/GitHub)",
+        "has many orders",
+        "sees own order history"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "name": "Browse catalog",
+      "description": "Public root lists active coffees with photo, roast, origin, price; filter/sort by roast level"
+    },
+    {
+      "name": "Add to cart",
+      "description": "Guest or signed-in adds quantities to a cart; cart persists via session and syncs to account when signed in"
+    },
+    {
+      "name": "Checkout",
+      "description": "Guest-first: email + shipping collected, local test payment simulator in preview (Stripe-ready), order created server-side with server-computed totals"
+    },
+    {
+      "name": "View past orders",
+      "description": "Signed-in customer sees order history with status and items; guest reaches receipt via signed expiring link"
+    },
+    {
+      "name": "Admin manage shop",
+      "description": "Admin dashboard to manage products (photo, price, active) and see orders"
+    }
+  ],
+  "modules": [
+    "storefront"
+  ],
+  "integrations": [
+    {
+      "name": "stripe",
+      "demo_adapter": true
+    },
+    {
+      "name": "google_oauth",
+      "demo_adapter": true
+    },
+    {
+      "name": "github_oauth",
+      "demo_adapter": true
+    }
+  ],
+  "seed_demo": "Six coffees across roast levels (light single origin, medium house blend, dark espresso roast, decaf, two seasonal lots) each with photo, origin, tasting notes, and price; one seeded customer with two past orders in different statuses to show order history."
+}
